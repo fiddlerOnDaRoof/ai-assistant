@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { AuthLayout } from "@/features/auth/components/AuthLayout";
 import { GoogleSignInButton } from "@/features/auth/components/GoogleSignInButton";
 import { EmailPasswordForm } from "@/features/auth/components/EmailPasswordForm";
+import { CallbackErrorBanner } from "@/features/auth/components/CallbackErrorBanner";
 
 export const metadata = {
   title: "Sign In — AI Assistant",
@@ -11,6 +12,9 @@ export const metadata = {
 function LoginContent() {
   return (
     <AuthLayout>
+      {/* Show error from OAuth callback failures */}
+      <CallbackErrorBanner />
+
       {/* Google OAuth */}
       <GoogleSignInButton />
 
